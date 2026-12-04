@@ -1,9 +1,14 @@
 #include <stdio.h>
 
-#define PI 3.14        // NO "=" |  NO ";"
-const int MAX = 100;   // There is "=" | ";" 
+extern int global_number; // Forward declaration of the global variable defined below
+
 int main(void) {
-    // MAX = 200; -> Error!
-    printf("PI = %.2f, \nMAX = %d\n", PI, MAX);
+    register int i; // Stored in a CPU register (for fast loop execution)
+    for (i = 0; i < 3; i++) {
+        global_number += 10;
+    }
+    printf("Global number = %d\n", global_number);
     return 0;
 }
+
+int global_number; // Uninitialized, so it automatically defaults to 0!
