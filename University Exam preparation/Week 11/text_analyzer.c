@@ -36,11 +36,8 @@ int main()
         {
             spaces++;
         }
-
         i++; 
     }
-
-   
     int words = (strlen(text) > 0) ? (spaces + 1) : 0;
 
     printf("\nThe number of vowels: %d", vowel);
@@ -52,7 +49,6 @@ int main()
     char word[30];
     printf("\nEnter a word (max 29 letters): ");
     scanf("%29s", word);
-
     int left = 0, right = strlen(word) - 1, is_pal = 1;
 
     while (left < right)
@@ -75,7 +71,6 @@ int main()
         printf("\n%s is not Palindrome.", word);
     }
 
-   
     for (int j = 0; word[j] != '\0'; j++)
     {
         if (word[j] >= 'a' && word[j] <= 'z')
